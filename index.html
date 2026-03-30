@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIA | Inteligência Além do Idioma</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+
+</head>
+<body>
+
+    <!-- Fundo de Brilhos Flutuantes -->
+    <div class="particles-container">
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <!-- Topbar Profissional -->
+    <header class="topbar">
+    <div class="logo-area">
+    <div class="tech-logo">
+        <img src="logoo.png" alt="Lumia Logo">
+    </div>
+    <h1>LUMIA</h1>
+</div>
+        </div>
+        
+        <nav class="menu">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre Nós</a>
+            <a href="#galeria">Galeria</a>
+        </nav>
+
+        <div class="tradutor-lumi">
+            <div class="camera-glow"></div>
+            <div 
+        id="google_translate_element"></div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <!-- SEÇÃO 1: INÍCIO COM DIGITAÇÃO -->
+        <section id="inicio" class="section">
+            <div class="moldura-branca">
+                <span class="badge">IA LUMI ATIVA</span>
+                <h2>Onde a Tecnologia encontra a Liberdade</h2>
+                <!-- Texto que será digitado automaticamente -->
+                <p id="digitacao" class="texto-ia"></p>
+                <div class="cursor"></div>
+                
+                <button class="btn-lumi" onclick="tocarSomEAbrir()">Explorar Produto</button>
+            </div>
+            <div class="lumi-ia-box">
+                <div class="topo-camera"></div>
+    <div class="ia-status">● IA LUMI DESATIVADA</div>
+
+    <button class="btn-lumi" onclick="iniciarTraducao()">
+        Ativar Tradução em Tempo Real
+    </button>
+
+    <button class="btn-lumi" onclick="pararTraducao()">
+    Parar Tradução
+    </button>
+
+    <p class="texto-ia" id="texto-original">...</p>
+    <p class="texto-ia" id="texto-traduzido">...</p>
+</div>
+        </section>
+
+        <!-- SEÇÃO 2: SOBRE NÓS -->
+        <section id="sobre" class="section">
+            <div class="moldura-branca">
+                <h2>Nosso Objetivo</h2>
+                <p class="texto-comum">
+                    O LUMIA nasceu para <strong>abrir portas</strong>. Nosso colar com câmera inteligente não apenas traduz palavras, ele traduz o mundo para você em tempo real. Queremos facilitar a vida de todos, trazendo a clareza da IA para transformar conversas em conexões humanas reais, sem que o idioma seja um obstáculo.
+                </p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: SOBRE O COLAR -->
+<section id="colar" class="section">
+    <div class="moldura-branca">
+        <h2>Colar Inteligente</h2>
+        <p class="texto-comum">
+            Nosso colar é uma <strong>câmera inteligente integrada com Inteligência Artificial</strong>, 
+            desenvolvida para transformar a forma como você se comunica com o mundo.
+        </p>
+
+        <p class="texto-comum">
+            Através da captação de áudio e imagem, o dispositivo é capaz de 
+            <strong>identificar idiomas automaticamente</strong> e gerar 
+            <strong>legendas com tradução em tempo real</strong>, permitindo que você compreenda 
+            e seja compreendido em qualquer situação.
+        </p>
+
+        <p class="texto-comum">
+            Mais do que um tradutor, o LUMIA é uma ponte entre culturas, 
+            conectando pessoas e criando oportunidades sem limites.
+        </p>
+
+    </div>
+</section>
+
+        <!-- SEÇÃO 3: GALERIA CHIQUE -->
+        <section id="galeria" class="section">
+            <div class="moldura-branca">
+                <h2>Galeria</h2>
+                <div class="galeria-grid">
+                    <div class="card-foto" onclick="tocarSomIA()">
+                        <img src="pescoço.png" alt="Tech 1">
+                        <div class="foto-info"><span>Manequim</span></div>
+                    </div>
+                    <div class="card-foto" onclick="tocarSomIA()">
+                        <img src="produto.png" alt="Tech 2">
+                        <div class="foto-info"><span>Demonstração</span></div>
+                    </div>
+                    <div class="card-foto" onclick="tocarSomIA()">
+                        <img src="teste.png" alt="Tech 3">
+                        <div class="foto-info"><span>Estilo</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Interação -->
+    <div id="modal-ia" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+            <div class="ia-pulse"></div>
+            <h3>Sistema Lumia Sincronizado</h3>
+            <p>Tradução simultânea pronta para uso.</p>
+        </div>
+    </div>
+
+    <!-- Scripts: Som e Digitação -->
+    <script>
+        // Configuração do Efeito de Digitação
+        const textoParaDigitar = "Criado com a mais avançada IA, o LUMIA é seu tradutor pessoal invisível. Desbloqueie o mundo, agarre oportunidades sem fronteiras e viva a clareza de entender e ser entendido em qualquer lugar do planeta.";
+        let i = 0;
+
+        function iniciarDigitação() {
+            if (i < textoParaDigitar.length) {
+                document.getElementById("digitacao").innerHTML += textoParaDigitar.charAt(i);
+                i++;
+                setTimeout(iniciarDigitação, 40); 
+            }
+        }
+
+        // Função de Som Tecnológico (Web Audio API)
+        function tocarSomIA() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime); 
+            osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.1);
+
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        function tocarSomEAbrir() {
+            tocarSomIA();
+            document.getElementById('modal-ia').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-ia').style.display = 'none';
+        }
+
+        // Inicia a digitação ao carregar a página
+        window.onload = iniciarDigitação;
+    </script>
+
+<div class="social-floating">
+    <!-- Link do TikTok com Foto -->
+    <a href="https://www.tiktok.com/@lumi_ia4?_r=1&_t=ZS-94zjj9eBTaJ" class="bubble-large" target="_blank">
+        <img src="tiktok.png" alt="TikTok" class="social-icon-img">
+    </a>
+    
+    <!-- Link do Instagram com Foto -->
+    <a href="https://www.instagram.com/lumia.26?igsh=N2s1MDN4OTVpdnZ5" class="bubble-large" target="_blank">
+        <img src="instagram.png" alt="Instagram" class="social-icon-img">
+    </a>
+</div>
+
+</div>
+
+<footer class="footer-simples">
+    <div class="footer-linha"></div>
+    <div class="footer-container">
+        <p>&copy; 2026 <strong>Todos os direitos reservados</strong></p>
+        <nav class="footer-links">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#galeria">Galeria</a>
+        </nav>
+    </div>
+</footer>
+
+<script>
+/* GOOGLE TRADUTOR */
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'pt',
+    includedLanguages: 'en,es,fr,it,de,ja,ru,zh-CN',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+<script>
+/* IA DE VOZ + TRADUÇÃO */
+let reconhecimento;
+let ativo = false;
+
+function iniciarTraducao() {
+    if (ativo) return;
+
+    ativo = true;
+
+    document.querySelector(".ia-status").innerText = "● IA LUMI ATIVA";
+    document.querySelector(".ia-status").classList.add("ativo");
+
+    tocarSomIA();
+
+    reconhecimento = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    reconhecimento.lang = "pt-BR";
+    reconhecimento.continuous = true;
+
+    reconhecimento.onresult = async function(event) {
+        let texto = event.results[event.results.length - 1][0].transcript;
+
+        document.getElementById("texto-original").innerText = "Você: " + texto;
+
+        const resposta = await fetch(`https://api.mymemory.translated.net/get?q=${texto}&langpair=pt|en`);
+        const dados = await resposta.json();
+
+        let traduzido = dados.responseData.translatedText;
+
+        document.getElementById("texto-traduzido").innerText = "IA: " + traduzido;
+
+        falarTexto(traduzido);
+    };
+
+    reconhecimento.start();
+    reconhecimento.onend = function() {
+    if (ativo) {
+        reconhecimento.start();
+    }
+};
+}
+
+function falarTexto(texto) {
+    const fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "en-US";
+    speechSynthesis.speak(fala);
+}
+
+function pararTraducao() {
+    if (!ativo) return;
+
+    ativo = false;
+
+    if (reconhecimento) {
+        reconhecimento.stop();
+    }
+
+    document.querySelector(".ia-status").innerText = "● IA LUMI DESATIVADA";
+    document.querySelector(".ia-status").classList.remove("ativo");
+
+    document.getElementById("texto-original").innerText = "...";
+    document.getElementById("texto-traduzido").innerText = "...";
+
+    tocarSomIA();
+}
+
+</script>
+
+</body>
+</html>
